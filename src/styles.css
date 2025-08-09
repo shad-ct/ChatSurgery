@@ -1,0 +1,295 @@
+/* src/styles.css */
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap");
+
+:root {
+  --primary-color: #1a1a2e;
+  --secondary-color: #16213e;
+  --accent-color: #0f3460;
+  --text-color: #e94560;
+  --bg-color: #f0f2f5;
+  --card-bg: #ffffff;
+  --text-primary: #333;
+  --text-secondary: #666;
+  --border-radius: 12px;
+  --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+}
+
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.app-header h1 {
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+.app-header p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+}
+
+.app-footer {
+  text-align: center;
+  margin-top: 50px;
+  padding-top: 20px;
+  border-top: 1px solid #ddd;
+  font-size: 0.9rem;
+  color: #888;
+}
+
+.upload-box {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.upload-button {
+  background-color: var(--text-color);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(233, 69, 96, 0.2);
+}
+
+.upload-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(233, 69, 96, 0.3);
+}
+
+.upload-button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.loader,
+.error-message {
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 600;
+  padding: 20px;
+  margin: 20px auto;
+  border-radius: var(--border-radius);
+  max-width: 500px;
+}
+
+.loader {
+  color: var(--accent-color);
+}
+
+.error-message {
+  background-color: #ffdddd;
+  color: #d8000c;
+  border: 1px solid #ffbaba;
+}
+
+.results-container {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+.uploaded-image-container {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  position: sticky;
+  top: 20px;
+}
+
+.uploaded-image-container h3 {
+  text-align: center;
+  margin-top: 0;
+}
+
+.uploaded-image-container img {
+  max-width: 100%;
+  border-radius: 8px;
+  border: 1px solid #eee;
+}
+
+.analysis-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card.large-card {
+  grid-column: span 2; /* Make some cards wider on larger screens */
+}
+
+@media (max-width: 900px) {
+  .results-container {
+    grid-template-columns: 1fr;
+  }
+  .card.large-card {
+    grid-column: span 1;
+  }
+}
+
+.card h3 {
+  margin-top: 0;
+  color: var(--text-color);
+  font-size: 1.1rem;
+}
+
+.card p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ScoreMeter styles */
+.score-meter {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+.score-bar-container {
+  flex-grow: 1;
+  height: 20px;
+  background-color: #e0e0e0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.score-bar {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.5s ease-in-out;
+}
+.score-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+.explanation-text {
+  font-size: 0.9rem;
+  font-style: italic;
+  margin-top: 10px;
+}
+
+/* LoveLanguagesChart styles */
+.love-languages-chart .chart-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.chart-label {
+  width: 180px;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+.chart-bar-container {
+  flex-grow: 1;
+  background: #eee;
+  border-radius: 5px;
+}
+.chart-bar {
+  background-color: #48dbfb;
+  height: 22px;
+  border-radius: 5px;
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8px;
+  transition: width 0.5s ease;
+}
+
+/* WordCloud styles */
+.word-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.word {
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: white;
+}
+.word-0 {
+  background-color: #ff6b6b;
+  font-size: 1.2rem;
+}
+.word-1 {
+  background-color: #feca57;
+  font-size: 1rem;
+}
+.word-2 {
+  background-color: #48dbfb;
+  font-size: 1.4rem;
+}
+
+/* MoodTimeline styles */
+.mood-timeline {
+  position: relative;
+}
+.timeline-item {
+  display: flex;
+  align-items: flex-start;
+  position: relative;
+  padding-left: 25px;
+  margin-bottom: 15px;
+}
+.timeline-dot {
+  width: 15px;
+  height: 15px;
+  background: var(--text-color);
+  border-radius: 50%;
+  position: absolute;
+  left: 0;
+  top: 5px;
+}
+.timeline-connector {
+  width: 2px;
+  background: #ddd;
+  position: absolute;
+  left: 6px;
+  top: 20px;
+  bottom: -15px; /* Extend to next item */
+}
+.timeline-content {
+  padding-left: 10px;
+}
+.timeline-segment {
+  font-weight: 600;
+  margin-right: 8px;
+}
+.timeline-mood {
+  color: var(--text-secondary);
+}
